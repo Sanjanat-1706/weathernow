@@ -1,0 +1,79 @@
+/* Colours saved once, reused everywhere */
+:root {
+  --bg: #eef4f8;
+  --card: #ffffff;
+  --text: #1f2d3d;
+  --accent: #2f6f8f;
+  --gap: 1rem;
+}
+
+/* Width includes padding and border */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Centre the app and limit its width */
+.app {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--gap);
+}
+
+h1 { text-align: center; color: var(--accent); }
+
+/* Label, input and button in one line; wraps on small screens */
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+input, button {
+  font-size: 1rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+}
+
+input { flex: 1; min-width: 150px; } /* input takes the spare space */
+
+button {
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+}
+
+/* Shared card look */
+.current-card, .forecast-card {
+  background: var(--card);
+  border-radius: 12px;
+  text-align: center;
+  padding: var(--gap);
+}
+
+.current-card { margin-top: var(--gap); }
+.current-icon { font-size: 4rem; margin: 0; }
+.current-temp { font-size: 3rem; font-weight: bold; margin: 0; }
+
+.current-details {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+/* Cards side by side, scrolling sideways if needed (stretch goal) */
+.forecast-row {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+}
+
+.forecast-card { flex: 1; min-width: 95px; }
+.icon { font-size: 2rem; margin: 0; }
