@@ -1,49 +1,40 @@
-<!DOCTYPE html> <!-- tells the browser this is HTML5 -->
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"> <!-- lets emojis and symbols show correctly -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- fits phone screens -->
-  <title>WeatherNow</title> <!-- browser tab name -->
-  <link rel="stylesheet" href="style.css"> <!-- connects the CSS -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeatherNow</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="app"> <!-- holds the whole dashboard -->
+  <main class="app">
     <h1>WeatherNow</h1>
 
     <!-- Search bar -->
-    <form class="search-form">
-      <label for="city-input">City</label> <!-- "for" matches the input's id -->
-      <input type="text" id="city-input" placeholder="e.g. Itanagar">
+    <form class="search-form" id="search-form">
+      <label for="city-input">City</label>
+      <input type="text" id="city-input" placeholder="e.g. Guwahati">
       <button type="submit">Search</button>
     </form>
 
-    <!-- Big current weather card (sample data) -->
-    <section class="current-card">
-      <h2 class="current-city">Itanagar</h2>
-      <p class="current-icon">☀️</p>
-      <p class="current-temp">28°C</p>
-      <p class="current-condition">Sunny</p>
-      <div class="current-details">
-        <p>Wind: <span class="current-wind">8 km/h</span></p>
-        <p>Humidity: <span class="current-humidity">65%</span></p>
-      </div>
-    </section>
+    <!-- Shows messages such as "Please type a city name" -->
+    <p class="message" id="message" role="alert"></p>
 
-    <!-- 7 forecast cards, all with the same class -->
+    <!-- Unit toggle button (text is set by JavaScript) -->
+    <div class="unit-row">
+      <button type="button" id="unit-toggle">Switch to °F</button>
+    </div>
+
+    <!-- Current weather card: EMPTY, JavaScript fills it -->
+    <section class="current-card" id="current-card"></section>
+
+    <!-- Forecast: EMPTY, JavaScript creates the 7 cards -->
     <section>
       <h2>7-day forecast</h2>
-      <div class="forecast-row">
-        <article class="forecast-card"><h3>Mon</h3><p class="icon">☀️</p><p>29° / 18°</p></article>
-        <article class="forecast-card"><h3>Tue</h3><p class="icon">☁️</p><p>27° / 17°</p></article>
-        <article class="forecast-card"><h3>Wed</h3><p class="icon">🌧</p><p>24° / 16°</p></article>
-        <article class="forecast-card"><h3>Thu</h3><p class="icon">🌧</p><p>23° / 16°</p></article>
-        <article class="forecast-card"><h3>Fri</h3><p class="icon">☁️</p><p>25° / 15°</p></article>
-        <article class="forecast-card"><h3>Sat</h3><p class="icon">☀️</p><p>27° / 15°</p></article>
-        <article class="forecast-card"><h3>Sun</h3><p class="icon">☀️</p><p>28° / 16°</p></article>
-      </div>
+      <div class="forecast-row" id="forecast-row"></div>
     </section>
   </main>
 
-  <script src="script.js"></script> <!-- loaded last, after the page exists -->
+  <script src="script.js"></script>
 </body>
 </html>
