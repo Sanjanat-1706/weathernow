@@ -77,3 +77,21 @@ button {
 
 .forecast-card { flex: 1; min-width: 95px; }
 .icon { font-size: 2rem; margin: 0; }
+
+/* ---------- Week 2 additions ---------- */
+.message {
+  text-align: center;
+  color: #b3261e;      /* red for errors */
+  min-height: 1.5rem;  /* keeps space so the page doesn't jump */
+  margin: 0.5rem 0;
+}
+
+.unit-row { text-align: center; margin-top: 0.5rem; }
+
+/* Stretch goal: background changes with the weather */
+body { transition: background 0.4s; }
+body.sunny  { background: #fff3c4; }
+body.cloudy { background: #dfe6ec; }
+body.rain   { background: #c9dbea; }
+body.thunderstorm { background: #b9bfd6; }
+body.snow   { background: #f2f7fb; }
